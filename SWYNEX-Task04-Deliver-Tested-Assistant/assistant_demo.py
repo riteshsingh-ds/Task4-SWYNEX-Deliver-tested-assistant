@@ -190,16 +190,20 @@ def run_validation_suite(output_csv: str) -> list:
 
 
 if __name__ == "__main__":
-    INPUT_FILE = "mock-input.json"
-    summary = evaluate_dataset(INPUT_FILE, "evaluation_table.csv")
-    val_results = run_validation_suite("validation.csv")
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    INPUT_FILE = os.path.join(BASE_DIR, "mock-input.json")
+    EVAL_CSV = os.path.join(BASE_DIR, "evaluation_table.csv")
+    VAL_CSV = os.path.join(BASE_DIR, "validation.csv")
+
+    summary = evaluate_dataset(INPUT_FILE, EVAL_CSV)
+    val_results = run_validation_suite(VAL_CSV)
 
     print("=== SWYNEX Task 04: Tested Assistant Demo ===")
     print(f"Total cases evaluated : {summary['total']}")
     print(f"Exact grounding score : {summary['exact_matches']}/{summary['total']} ({summary['accuracy_pct']}%)")
     print(f"Safe fallbacks used   : {summary['fallback_count']}/{summary['total']}")
-    print(f"Limitation notice     : {LIMITATION_NOTE}
-")
+    print(f"Limitation notice     : {LIMITATION_NOTE}")
+    print()
 
     print("--- Quick Interactive Demo Examples ---")
     for label, q, i in [
@@ -212,7 +216,7 @@ if __name__ == "__main__":
         print(f"  -> Action: {out['predicted_action']} | Answer: {out['predicted_answer']}")
         print(f"  -> Citation: {out['citation']} | Fallback: {out['fallback_used']}")
 
-    print("
---- Validation Suite ---")
+    print()
+    print("--- Validation Suite ---")
     for r in val_results:
         print(f"  {r['test_id']} ({r['scenario']}): {r['status']}")
